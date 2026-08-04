@@ -146,48 +146,30 @@ class AdminController extends Controller
         ]);
     }
 
-    public function delegations(): void
-    {
-        $this->exigerAdmin();
+    public function parametres(): void
+{
+    $this->exigerAdmin();
+    $model = new \App\Models\ParametreSmtp();
 
-        $delegationModel = new Delegation();
-        $utilisateurModel = new Utilisateur();
-
-        if ($this->isPost()) {
-            $delegationModel->create([
-                'validateur_absent_id' => $this->input('validateur_absent_id'),
-                'remplacant_id' => $this->input('remplacant_id'),
-                'date_debut' => $this->input('date_debut'),
-                'date_fin' => $this->input('date_fin'),
-            ]);
-        }
-
-        $delegations = $delegationModel->getAll();
-        $today = date('Y-m-d');
-        $counts = ['active' => 0, 'planifiee' => 0, 'expiree' => 0];
-        foreach ($delegations as $d) {
-            if (!$d['actif']) { $counts['expiree']++; continue; }
-            if ($d['date_debut'] > $today) { $counts['planifiee']++; }
-            elseif ($d['date_fin'] < $today) { $counts['expiree']++; }
-            else { $counts['active']++; }
-        }
-
-        $this->render('admin/delegations', [
-            'utilisateurs' => $utilisateurModel->getAll(),
-            'delegations' => $delegations,
-            'counts' => $counts,
+    if ($this->isPost()) {
+        $model->update([
+            'smtp_host' => $this->input('smtp_host'),
+            'smtp_port' => $this->input('smtp_port'),
+            'smtp_user' => $this->input('smtp_user'),
+            'smtp_pass' => $this->input('smtp_pass'),
+            'smtp_from_name' => $this->input('smtp_from_name'),
         ]);
+        $_SESSION['flash_smtp_updated'] = true;
+        $this->redirect('admin/parametres');
+        return;
     }
 
-    public function delegationToggle(int $id): void
-    {
-        $this->exigerAdmin();
+    $flashSuccess = $_SESSION['flash_smtp_updated'] ?? false;
+    unset($_SESSION['flash_smtp_updated']);
 
-        if (!$this->isPost()) {
-            die('Méthode non autorisée');
-        }
-
-        (new Delegation())->desactiver($id);
-        $this->redirect('admin/delegations');
-    }
+    $this->render('admin/parametres', [
+        'config' => $model->get(),
+        'flashSuccess' => $flashSuccess,
+    ]);
+}
 }

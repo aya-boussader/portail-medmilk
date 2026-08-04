@@ -167,18 +167,16 @@ class DemandeController extends Controller
     }
 
     private function slugType(string $nom): string
-    {
-        $map = [
-            'Article Produit Fini' => 'produit_fini',
-            'Article MP/EMB/PDR/LABO/Autre' => 'mp_emb_pdr_labo',
-            'Fournisseur Standard' => 'fournisseur',
-            'Fournisseur Amont Laitier' => 'fournisseur_amont_laitier',
-            'Client Dépositaire' => 'client',
-            'Client CHR' => 'client',
-            'Client GMS' => 'client',
-        ];
-        return $map[$nom] ?? 'generique';
-    }
+{
+    $map = [
+        'Article Produit Fini' => 'produit_fini',
+        'Article MP/EMB/PDR/LABO/Autre' => 'mp_emb_pdr_labo',
+        'Fournisseur Standard' => 'fournisseur',
+        'Fournisseur Amont Laitier' => 'fournisseur_amont_laitier',
+        'Client' => 'client',
+    ];
+    return $map[$nom] ?? 'generique';
+}
 
     public function pdf(int $id): void
     {

@@ -32,15 +32,6 @@
                 <span class="type-cta">Gérer <i class="ti ti-arrow-right"></i></span>
             </a>
         </div>
-        <div class="col-md-4 fade-in fade-in-4">
-            <a href="<?= BASE_URL ?>admin/delegations" class="type-card">
-                <div class="feature-icon-circle"><i class="ti ti-user-exclamation"></i></div>
-                <h6>Délégations</h6>
-                <p>Gérer les remplacements de validateurs absents</p>
-                <div class="type-meta"><?= $nbDelegationsActives ?> active<?= $nbDelegationsActives > 1 ? 's' : '' ?></div>
-                <span class="type-cta">Gérer <i class="ti ti-arrow-right"></i></span>
-            </a>
-        </div>
     </div>
 
 <?php else: ?>
@@ -81,6 +72,18 @@
             </div>
         </div>
         <?php endif; ?>
+
+        <?php if (isset($nbDelegationsMoi)): ?>
+<div class="col-md-4 fade-in fade-in-4">
+    <div class="kpi-card">
+        <div class="kpi-icon"><i class="ti ti-user-exclamation"></i></div>
+        <div class="kpi-title">Mes délégations</div>
+        <div class="kpi-value" data-count="<?= $nbDelegationsMoi ?>">0</div>
+        <div class="kpi-sub">Remplacements actifs gérés par vous</div>
+        <a href="<?= BASE_URL ?>delegation/mes" class="kpi-link">Gérer <i class="ti ti-arrow-right"></i></a>
+    </div>
+</div>
+<?php endif; ?>
     </div>
 
 <?php endif; ?>

@@ -133,13 +133,29 @@ class PdfService
         $html .= '</table>';
 
         foreach ($sections as $titre => $champs) {
-            $html .= '<div class="section-bar">' . htmlspecialchars($titre) . '</div><table class="data">';
-            foreach ($champs as $cle => $label) {
-                $valeur = $donnees[$cle] ?? '';
-                $html .= '<tr><td class="champ">' . htmlspecialchars($label) . '</td><td>' . htmlspecialchars($valeur !== '' ? $valeur : '—') . '</td></tr>';
+    $html .= '<div class="section-bar">' . htmlspecialchars($titre) . '</div>';
+
+    if ($titre === 'Nomenclature des composants') {
+        $composants = \App\Services\FormSections::getComposants($donnees);
+        if (!empty($composants)) {
+            $html .= '<table class="data"><tr><td class="champ"><strong>Code Article</strong></td><td><strong>Désignation</strong></td></tr>';
+            foreach ($composants as [$code, $desig]) {
+                $html .= '<tr><td class="champ">' . htmlspecialchars($code) . '</td><td>' . htmlspecialchars($desig) . '</td></tr>';
             }
             $html .= '</table>';
+        } else {
+            $html .= '<table class="data"><tr><td class="champ">Aucun composant renseigné</td></tr></table>';
         }
+        continue;
+    }
+
+    $html .= '<table class="data">';
+    foreach ($champs as $cle => $label) {
+        $valeur = $donnees[$cle] ?? '';
+        $html .= '<tr><td class="champ">' . htmlspecialchars($label) . '</td><td>' . htmlspecialchars($valeur !== '' ? $valeur : '—') . '</td></tr>';
+    }
+    $html .= '</table>';
+}
 
         if (!empty($tauxRemise)) {
             $html .= '<div class="section-bar">Taux de remise</div><table class="remise">

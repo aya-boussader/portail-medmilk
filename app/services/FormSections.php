@@ -11,7 +11,7 @@ class FormSections
                 'Informations générales' => ['code_article' => 'Code Article', 'designation' => 'Désignation', 'code_barre' => 'Code Barre', 'categorie' => 'Catégorie', 'famille' => 'Famille', 'sous_famille' => 'Sous famille', 'marque' => 'Marque'],
                 'Colisage' => ['volume_ml' => 'Volume (ML)', 'unite' => 'Unité', 'unite_casier' => 'Unité/Casier', 'casier_palette' => 'Casier/Palette', 'unite_palette' => 'Unité/Palette'],
                 'Tarifs' => ['pu_ttc' => 'PU TTC', 'tva' => 'TVA', 'commission' => 'Commission', 'remise_depositaires' => 'Remise Dépositaires', 'remise_bim' => 'Remise BIM', 'tarif_acima' => 'Tarif ACIMA', 'tarif_marjane' => 'Tarif MARJANE', 'tarif_carrefour' => 'Tarif CARREFOUR', 'tarif_kazyon' => 'Tarif KAZYON', 'autres_tarifs_1' => 'Autres Tarifs', 'autres_tarifs_2' => 'Autres Tarifs', 'autres_tarifs_3' => 'Autres Tarifs'],
-                'Fiche Technique' => ['composition_mp' => 'Composition MP'],
+                'Nomenclature des composants' => [],
                 'Compta générale' => ['compte_comptable' => 'Compte Comptable', 'compte_analytique' => 'Compte Analytique'],
             ];
         }
@@ -28,7 +28,13 @@ class FormSections
 
         if (strpos($typeNom, 'Fournisseur Amont Laitier') !== false) {
             return [
-                'Informations générales' => ['code_fournisseur' => 'Code fournisseur', 'nom' => 'Nom', 'prenom' => 'Prénom', 'categorie' => 'Catégorie', 'cin' => 'N° CIN', 'adresse' => 'Adresse', 'rib' => 'RIB', 'type_producteur' => 'Type de producteur', 'zone' => 'Zone', 'type_bac_lait' => 'Type de Bac à Lait'],
+                'Informations générales' => [
+                    'code_fournisseur' => 'Code fournisseur', 'nom' => 'Nom', 'prenom' => 'Prénom', 'categorie' => 'Catégorie',
+                    'cin' => 'N° CIN', 'adresse' => 'Adresse', 'rib' => 'RIB',
+                    'type_producteur' => 'Type de producteur',
+                    'zone' => 'Zone', 'tourniquet' => 'Tourniquet',
+                    'type_bac_lait' => 'Type de Bac à Lait',
+                ],
             ];
         }
 
@@ -42,7 +48,12 @@ class FormSections
 
         if (strpos($typeNom, 'Client') !== false) {
             return [
-                'Informations générales' => ['identite' => 'Nom / Distributeur', 'categorie' => 'Catégorie', 'ice_cin' => 'I.C.E/C.I.N', 'adresse' => 'Adresse', 'agence' => 'Agence', 'code_edi' => 'Code EDI'],
+                'Informations générales' => [
+                    'identite' => 'Nom / Distributeur', 'categorie' => 'Catégorie',
+                    'identifiant_fiscal' => 'Identifiant fiscal', 'patente' => 'Patente',
+                    'email' => 'E-mail', 'tel' => 'Téléphone', 'identifiant_externe' => 'Identifiant externe',
+                    'adresse' => 'Adresse', 'agence' => 'Agence', 'code_edi' => 'Code EDI',
+                ],
                 'Conditions financières' => ['plafond_credit' => 'Plafond de crédit', 'cheque_caution' => 'Chèque de caution', 'payeur' => 'Payeur'],
             ];
         }
@@ -66,5 +77,24 @@ class FormSections
             }
         }
         return $taux;
+    }
+
+    public static function getComposants(array $donnees): array
+    {
+        $codes = $donnees['composant_code'] ?? [];
+        $designations = $donnees['composant_designation'] ?? [];
+        if (!is_array($codes)) $codes = [$codes];
+        if (!is_array($designations)) $designations = [$designations];
+
+        $result = [];
+        $max = max(count($codes), count($designations));
+        for ($i = 0; $i < $max; $i++) {
+            $code = $codes[$i] ?? '';
+            $desig = $designations[$i] ?? '';
+            if ($code !== '' || $desig !== '') {
+                $result[] = [$code, $desig];
+            }
+        }
+        return $result;
     }
 }

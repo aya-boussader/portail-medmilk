@@ -23,6 +23,7 @@ class DashboardController extends Controller
 
         if ($role !== 'Administrateur') {
             $donnees['mesDemandes'] = $demandeModel->getByDemandeur($utilisateurId);
+            $donnees['nbDelegationsMoi'] = (new \App\Models\Delegation())->getCountActivesParAbsent($utilisateurId);
             if ($role !== null) {
                 $donnees['aValider'] = $demandeModel->getEnAttentePourRole($role);
             }

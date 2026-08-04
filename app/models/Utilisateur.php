@@ -154,4 +154,25 @@ class Utilisateur extends Model
             'admins' => (int) $stmtAdmin->fetchColumn(),
         ];
     }
+
+    public function getByRoleIdExcluant(int $roleId, int $excludeId): array
+{
+    $stmt = $this->pdo->prepare(
+        "SELECT * FROM utilisateurs WHERE role_id = ? AND id != ? AND actif = 1"
+    );
+    $stmt->execute([$roleId, $excludeId]);
+    return $stmt->fetchAll();
+}
+
+public function getAllExcluant(int $excludeId): array
+{
+    $stmt = $this->pdo->prepare(
+        "SELECT u.*, r.nom AS role_nom FROM utilisateurs u 
+         JOIN roles r ON r.id = u.role_id 
+         WHERE u.id != ? AND u.actif = 1 
+         ORDER BY u.nom"
+    );
+    $stmt->execute([$excludeId]);
+    return $stmt->fetchAll();
+}
 }

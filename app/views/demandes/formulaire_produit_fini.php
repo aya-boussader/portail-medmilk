@@ -13,9 +13,9 @@
             <div class="col-md-4"><label class="form-label">Désignation</label>
                 <input type="text" name="designation" class="form-control" required></div>
             <div class="col-md-4"><label class="form-label">Code Barre</label>
-                <input type="text" name="code_barre" class="form-control" required></div>
+                <input type="text" name="code_barre" class="form-control"></div>
             <div class="col-md-4"><label class="form-label">Catégorie</label>
-                <input type="text" name="categorie" class="form-control" required></div>
+                <input type="text" name="categorie" class="form-control"></div>
             <div class="col-md-4"><label class="form-label">Famille</label>
                 <input type="text" name="famille" class="form-control"></div>
             <div class="col-md-4"><label class="form-label">Sous-famille</label>
@@ -46,7 +46,7 @@
         <div class="card-body row g-3">
             <div class="col-md-3"><label class="form-label">PU TTC</label>
                 <input type="number" step="0.01" name="pu_ttc" class="form-control"></div>
-            <div class="col-md-3"><label class="form-label">TVA (%)</label>
+            <div class="col-md-3"><label class="form-label">TVA</label>
                 <input type="number" step="0.01" name="tva" class="form-control"></div>
             <div class="col-md-3"><label class="form-label">Commission</label>
                 <input type="text" name="commission" class="form-control"></div>
@@ -72,10 +72,21 @@
     </div>
 
     <div class="card mb-3">
-        <div class="card-header">Fiche Technique <span class="dept-badge dept-badge-todo"><i class="ti ti-clock"></i> À valider par Qualité</span></div>
-        <div class="card-body row g-3">
-            <div class="col-md-12"><label class="form-label">Composition MP</label>
-                <textarea name="composition_mp" class="form-control"></textarea></div>
+        <div class="card-header">Nomenclature des composants <span class="dept-badge dept-badge-todo"><i class="ti ti-clock"></i> À valider par Qualité</span></div>
+        <div class="card-body">
+            <table class="table table-sm" id="composants-table">
+                <thead><tr><th>Code Article</th><th>Désignation</th><th></th></tr></thead>
+                <tbody id="composants-tbody">
+                    <tr>
+                        <td><input type="text" name="composant_code[]" class="form-control form-control-sm"></td>
+                        <td><input type="text" name="composant_designation[]" class="form-control form-control-sm"></td>
+                        <td><button type="button" class="btn btn-sm btn-outline-danger btn-remove-composant"><i class="ti ti-trash"></i></button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button type="button" id="btn-ajouter-composant" class="btn btn-outline-primary btn-sm">
+                <i class="ti ti-plus me-1"></i> Ajouter composant
+            </button>
         </div>
     </div>
 
@@ -91,3 +102,31 @@
 
     <button type="submit" class="btn btn-primary"><i class="ti ti-send me-1"></i> Soumettre la demande</button>
 </form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var tbody = document.getElementById('composants-tbody');
+    var btnAdd = document.getElementById('btn-ajouter-composant');
+
+    if (btnAdd) {
+        btnAdd.addEventListener('click', function() {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td><input type="text" name="composant_code[]" class="form-control form-control-sm"></td>' +
+                '<td><input type="text" name="composant_designation[]" class="form-control form-control-sm"></td>' +
+                '<td><button type="button" class="btn btn-sm btn-outline-danger btn-remove-composant"><i class="ti ti-trash"></i></button></td>';
+            tbody.appendChild(tr);
+        });
+    }
+
+    if (tbody) {
+        tbody.addEventListener('click', function(e) {
+            var btn = e.target.closest('.btn-remove-composant');
+            if (btn) {
+                var rows = tbody.querySelectorAll('tr');
+                if (rows.length > 1) btn.closest('tr').remove();
+            }
+        });
+    }
+});
+</script>

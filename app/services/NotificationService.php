@@ -16,17 +16,25 @@ class NotificationService
     }
 
     private function configurerSMTP(): void
-    {
-        $this->mailer->isSMTP();
-        $this->mailer->Host       = SMTP_HOST;
-        $this->mailer->SMTPAuth   = true;
-        $this->mailer->Username   = SMTP_USER;
-        $this->mailer->Password   = SMTP_PASS;
-        $this->mailer->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $this->mailer->Port       = SMTP_PORT;
-        $this->mailer->CharSet    = 'UTF-8';
-        $this->mailer->setFrom(SMTP_USER, SMTP_FROM_NAME);
-    }
+{
+    $config = (new \App\Models\ParametreSmtp())->get();
+
+    $host     = $config['smtp_host'] ?? SMTP_HOST;
+    $port     = $config['smtp_port'] ?? SMTP_PORT;
+    $user     = $config['smtp_user'] ?? SMTP_USER;
+    $pass     = $config['smtp_pass'] ?? SMTP_PASS;
+    $fromName = $config['smtp_from_name'] ?? SMTP_FROM_NAME;
+
+    $this->mailer->isSMTP();
+    $this->mailer->Host       = $host;
+    $this->mailer->SMTPAuth   = true;
+    $this->mailer->Username   = $user;
+    $this->mailer->Password   = $pass;
+    $this->mailer->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $this->mailer->Port       = $port;
+    $this->mailer->CharSet    = 'UTF-8';
+    $this->mailer->setFrom($user, $fromName);
+}
 
     private function envoyer(string $destinataireEmail, string $destinataireNom, string $sujet, string $corpsHtml): bool
     {
