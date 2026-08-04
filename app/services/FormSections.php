@@ -54,7 +54,12 @@ class FormSections
                     'email' => 'E-mail', 'tel' => 'Téléphone', 'identifiant_externe' => 'Identifiant externe',
                     'adresse' => 'Adresse', 'agence' => 'Agence', 'code_edi' => 'Code EDI',
                 ],
-                'Conditions financières' => ['plafond_credit' => 'Plafond de crédit', 'cheque_caution' => 'Chèque de caution', 'payeur' => 'Payeur'],
+                'Conditions financières' => ['plafond_credit' => 'Plafond de crédit', 'cheque_caution' => 'Chèque de caution', 'payeur_site' => 'Payeur/Site'],
+            ];
+        }
+        if (strpos($typeNom, 'Tarif') !== false) {
+            return [
+                'Taux de remise' => [],
             ];
         }
 
@@ -93,6 +98,34 @@ class FormSections
             $desig = $designations[$i] ?? '';
             if ($code !== '' || $desig !== '') {
                 $result[] = [$code, $desig];
+            }
+        }
+        return $result;
+    }
+
+    public static function getLignesTarif(array $donnees): array
+    {
+        $articles = $donnees['tarif_article'] ?? [];
+        $codes = $donnees['tarif_code_article'] ?? [];
+        $familles = $donnees['tarif_famille'] ?? [];
+        $sousFamilles = $donnees['tarif_sous_famille'] ?? [];
+        $remises = $donnees['tarif_remise'] ?? [];
+        $prix = $donnees['tarif_prix'] ?? [];
+
+        foreach ([&$articles, &$codes, &$familles, &$sousFamilles, &$remises, &$prix] as &$arr) {
+            if (!is_array($arr)) $arr = [$arr];
+        }
+        unset($arr);
+
+        $max = max(count($articles), count($codes), count($familles), count($sousFamilles), count($remises), count($prix));
+        $result = [];
+        for ($i = 0; $i < $max; $i++) {
+            $ligne = [
+                $articles[$i] ?? '', $codes[$i] ?? '', $familles[$i] ?? '',
+                $sousFamilles[$i] ?? '', $remises[$i] ?? '', $prix[$i] ?? '',
+            ];
+            if (implode('', $ligne) !== '') {
+                $result[] = $ligne;
             }
         }
         return $result;

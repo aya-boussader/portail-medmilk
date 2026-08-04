@@ -37,6 +37,23 @@
     </div>
 
     <div class="card mb-3">
+        <div class="card-header">Conditions financières <span class="dept-badge dept-badge-todo"><i class="ti ti-clock"></i> À valider par Directeur Financier</span></div>
+        <div class="card-body row g-3">
+            <div class="col-md-6"><label class="form-label">Plafond de crédit</label>
+                <input type="text" name="plafond_credit" class="form-control"></div>
+            <div class="col-md-6"><label class="form-label">Chèque de caution</label>
+                <input type="text" name="cheque_caution" class="form-control"></div>
+            <div class="col-md-6" id="wrap-payeur-site" style="display:none;">
+                <label class="form-label">Payeur/Site</label>
+                <select name="payeur_site" id="payeur-site-select" class="form-select">
+                    <option value="Payeur">Payeur</option>
+                    <option value="Site">Site</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3" id="card-taux-remise">
         <div class="card-header">Taux de remise <span class="dept-badge dept-badge-todo"><i class="ti ti-clock"></i> À valider par Directeur Commercial</span></div>
         <div class="card-body">
             <table class="table table-sm">
@@ -57,33 +74,36 @@
         </div>
     </div>
 
-    <div class="card mb-3">
-        <div class="card-header">Conditions financières <span class="dept-badge dept-badge-todo"><i class="ti ti-clock"></i> À valider par Directeur Financier</span></div>
-        <div class="card-body row g-3">
-            <div class="col-md-6"><label class="form-label">Plafond de crédit</label>
-                <input type="text" name="plafond_credit" class="form-control"></div>
-            <div class="col-md-6"><label class="form-label">Chèque de caution</label>
-                <input type="text" name="cheque_caution" class="form-control"></div>
-            <div class="col-md-6" id="wrap-payeur" style="display:none;">
-                <label class="form-label">Payeur</label>
-                <input type="text" name="payeur" class="form-control"></div>
-        </div>
-    </div>
-
     <button type="submit" class="btn btn-primary"><i class="ti ti-send me-1"></i> Soumettre la demande</button>
 </form>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    var sel = document.getElementById('categorie-client-select');
-    var wrapPayeur = document.getElementById('wrap-payeur');
+    var catSel = document.getElementById('categorie-client-select');
+    var wrapPayeurSite = document.getElementById('wrap-payeur-site');
     var wrapEdi = document.getElementById('wrap-code-edi');
-    function update() {
-        var v = sel.value;
-        wrapPayeur.style.display = (v === 'CHR' || v === 'GMS') ? '' : 'none';
-        wrapEdi.style.display = (v === 'GMS') ? '' : 'none';
+    var payeurSiteSel = document.getElementById('payeur-site-select');
+    var cardTauxRemise = document.getElementById('card-taux-remise');
+
+    function updateTauxRemiseVisibility() {
+        var cat = catSel.value;
+        if (cat === 'CHR' || cat === 'GMS') {
+            cardTauxRemise.style.display = (payeurSiteSel.value === 'Site') ? 'none' : '';
+        } else {
+            cardTauxRemise.style.display = '';
+        }
     }
-    sel.addEventListener('change', update);
-    update();
+
+    function updateCategorie() {
+        var v = catSel.value;
+        var estChrGms = (v === 'CHR' || v === 'GMS');
+        wrapPayeurSite.style.display = estChrGms ? '' : 'none';
+        wrapEdi.style.display = (v === 'GMS') ? '' : 'none';
+        updateTauxRemiseVisibility();
+    }
+
+    catSel.addEventListener('change', updateCategorie);
+    payeurSiteSel.addEventListener('change', updateTauxRemiseVisibility);
+    updateCategorie();
 });
 </script>

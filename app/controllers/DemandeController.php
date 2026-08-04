@@ -174,6 +174,7 @@ class DemandeController extends Controller
         'Fournisseur Standard' => 'fournisseur',
         'Fournisseur Amont Laitier' => 'fournisseur_amont_laitier',
         'Client' => 'client',
+        'Tarif' => 'tarif',
     ];
     return $map[$nom] ?? 'generique';
 }

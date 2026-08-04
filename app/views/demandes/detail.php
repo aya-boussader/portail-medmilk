@@ -221,30 +221,48 @@ document.addEventListener('DOMContentLoaded', function() {
                         <i class="ti ti-chevron-down chevron"></i>
                     </div>
                     <div class="collapse show" id="<?= $secId ?>">
-                        <div class="card-body pt-0">
-                            <?php if ($section === 'Nomenclature des composants'): ?>
-                                <?php $composants = \App\Services\FormSections::getComposants($donnees); ?>
-                                <?php if (!empty($composants)): ?>
-                                <table class="table table-sm mb-0">
-                                    <thead><tr><th>Code Article</th><th>Désignation</th></tr></thead>
-                                    <tbody>
-                                        <?php foreach ($composants as [$code, $desig]): ?>
-                                            <tr><td><?= htmlspecialchars($code) ?></td><td><?= htmlspecialchars($desig) ?></td></tr>
-                                        <?php endforeach; ?>
-                                    </tbody>
-                                </table>
-                                <?php else: ?>
-                                    <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Aucun composant renseigné.</p>
-                                <?php endif; ?>
+                        <div class="card-body">
+                        <?php if ($section === 'Nomenclature des composants'): ?>
+                            <?php $composants = \App\Services\FormSections::getComposants($donnees); ?>
+                            <?php if (!empty($composants)): ?>
+                            <table class="table table-sm mb-0">
+                                <thead><tr><th>Code Article</th><th>Désignation</th></tr></thead>
+                                <tbody>
+                                    <?php foreach ($composants as [$code, $desig]): ?>
+                                        <tr><td><?= htmlspecialchars($code) ?></td><td><?= htmlspecialchars($desig) ?></td></tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
                             <?php else: ?>
-                                <?php foreach ($champs as $cle => $label): ?>
-                                    <div class="data-field">
-                                        <div class="label"><?= htmlspecialchars($label) ?></div>
-                                        <div class="value"><?= htmlspecialchars($donnees[$cle] ?? '') ?: '<span style="color:var(--text-muted);">—</span>' ?></div>
-                                    </div>
-                                <?php endforeach; ?>
+                                <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Aucun composant renseigné.</p>
                             <?php endif; ?>
-                        </div>
+                        <?php elseif ($section === 'Taux de remise' && empty($champs)): ?>
+                            <?php $lignesTarif = \App\Services\FormSections::getLignesTarif($donnees); ?>
+                            <?php if (!empty($lignesTarif)): ?>
+                            <table class="table table-sm mb-0">
+                                <thead><tr><th>Article</th><th>Code Article</th><th>Famille</th><th>Sous famille</th><th>Remise (%)</th><th>Tarifs</th></tr></thead>
+                                <tbody>
+                                    <?php foreach ($lignesTarif as [$art, $code, $fam, $sfam, $rem, $prix]): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($art) ?></td><td><?= htmlspecialchars($code) ?></td>
+                                            <td><?= htmlspecialchars($fam) ?></td><td><?= htmlspecialchars($sfam) ?></td>
+                                            <td><?= htmlspecialchars($rem) ?></td><td><?= htmlspecialchars($prix) ?></td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                            <?php else: ?>
+                                <p style="color:var(--text-muted); font-size:0.85rem; margin:0;">Aucune ligne tarifaire renseignée.</p>
+                            <?php endif; ?>
+                        <?php else: ?>
+                            <?php foreach ($champs as $cle => $label): ?>
+                                <div class="data-field">
+                                    <div class="label"><?= htmlspecialchars($label) ?></div>
+                                    <div class="value"><?= htmlspecialchars($donnees[$cle] ?? '') ?: '<span style="color:var(--text-muted);">—</span>' ?></div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
                     </div>
                 </div>
             <?php endforeach; ?>

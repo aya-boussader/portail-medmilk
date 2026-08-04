@@ -148,6 +148,19 @@ class PdfService
         }
         continue;
     }
+    if ($titre === 'Taux de remise' && empty($champs)) {
+        $lignesTarif = \App\Services\FormSections::getLignesTarif($donnees);
+        if (!empty($lignesTarif)) {
+            $html .= '<table class="data"><tr><td class="champ"><strong>Article</strong></td><td><strong>Code</strong></td><td><strong>Famille</strong></td><td><strong>Sous famille</strong></td><td><strong>Remise</strong></td><td><strong>Prix</strong></td></tr>';
+            foreach ($lignesTarif as [$art, $code, $fam, $sfam, $rem, $prix]) {
+                $html .= '<tr><td class="champ">' . htmlspecialchars($art) . '</td><td>' . htmlspecialchars($code) . '</td><td>' . htmlspecialchars($fam) . '</td><td>' . htmlspecialchars($sfam) . '</td><td>' . htmlspecialchars($rem) . '</td><td>' . htmlspecialchars($prix) . '</td></tr>';
+            }
+            $html .= '</table>';
+        } else {
+            $html .= '<table class="data"><tr><td class="champ">Aucune ligne tarifaire renseignée</td></tr></table>';
+        }
+        continue;
+    }
 
     $html .= '<table class="data">';
     foreach ($champs as $cle => $label) {
