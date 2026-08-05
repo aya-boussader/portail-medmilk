@@ -2,7 +2,7 @@
 
 Portail web interne permettant de digitaliser le circuit de validation des demandes de création de données de base de l'ERP Sage X3 (articles, fournisseurs, clients, tarifs), avec circuit d'approbation paramétrable, notifications par e-mail, signature électronique et génération de fiche PDF.
 
-Projet réalisé dans le cadre d'un stage d'initiation (Génie Informatique, ENSA Marrakech) au sein du Département Systèmes d'Information de MEDMILK.
+Projet réalisé dans le cadre d'un stage d'initiation (1ère année Génie Informatique, 3éme année ENSA Marrakech) au sein du Département Systèmes d'Information de MEDMILK.
 
 ---
 
@@ -179,9 +179,9 @@ Tous les comptes ci-dessous utilisent le même mot de passe : **`password123`**
 ### Parcours de test suggéré
 
 1. Connectez-vous avec `marketing@medmilk.ma` → soumettez une demande **Article Produit Fini**.
-2. Connectez-vous avec `supplychain@medmilk.ma` → validez la section Colisage (signature requise).
+2. Connectez-vous avec `supplychain@medmilk.ma` ou d'après lien de validation via l'E-mail → validez la section Colisage (signature requise).
 3. Répétez avec `commercial@medmilk.ma`, `qualite@medmilk.ma`, `compta@medmilk.ma` pour parcourir tout le circuit.
-4. Connectez-vous avec `informatique@medmilk.ma` → clôturez la demande avec un code Sage X3 fictif → la fiche PDF s'affiche.
+4. Connectez-vous avec `informatique@medmilk.ma` ou d'après lien de validation via l'E-mail → clôturez la demande avec un code Sage X3 fictif → la fiche PDF s'affiche.
 5. Connectez-vous avec `admin@medmilk.ma` → explorez **Administration > Circuits / Utilisateurs / Paramètres**.
 
 ---
@@ -209,7 +209,6 @@ portail-medmilk/
 
 ## Points d'attention
 
-- **Intégration Sage X3** : non implémentée dans cette version. Deux pistes sont documentées dans le rapport de stage (export au format d'import Sage X3, ou appel direct au web service Sage X3), à évaluer selon l'accès technique disponible à l'environnement Sage X3 de l'entreprise.
 - **Signature électronique** : la signature manuscrite capturée n'a pas de valeur légale (norme eIDAS) — c'est une preuve visuelle de l'acte de validation, cohérente avec le périmètre du projet.
 - **Circuit du type "Tarif"** : volontairement laissé sans étape de validation dans le script SQL fourni — à définir dans **Administration > Circuits** selon les besoins réels du service concerné.
 - **Compatibilité PHP** : le code évite volontairement les syntaxes PHP 7.4+ (fonctions fléchées, opérateur `?->`, arguments nommés) pour rester compatible avec PHP 7.1.
@@ -231,4 +230,4 @@ portail-medmilk/
 
 ## Contact
 
-Projet réalisé par **BOUSSADER Aya**, élève ingénieure en Génie Informatique (ENSA Marrakech), dans le cadre d'un stage d'initiation au sein du Département Systèmes d'Information de MEDMILK, sous l'encadrement de **Khalil El Qassimi**.
+Projet réalisé par **BOUSSADER Aya**, élève ingénieure en Génie Informatique (ENSA Marrakech), dans le cadre d'un stage d'initiation au sein du Département Systèmes d'Information de MEDMILK, sous l'encadrement de **Khalil El Qassimi** (Respensable SI au sein de MEDMILK).
